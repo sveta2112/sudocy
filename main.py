@@ -153,14 +153,17 @@ class SudokuApp:
 
     @staticmethod
     def valid_digit(proposed):
-        return proposed == "" or (len(proposed) == 1 and proposed in "123456789")
+        return proposed == "" or (
+            len(proposed) == 1 and proposed in "123456789"
+        )
 
     def show_board(self):
         for row, line in enumerate(self.entries):
             for column, entry in enumerate(line):
                 given = self.board.is_given(row, column)
                 entry.configure(
-                    state="normal", background="white", readonlybackground=GIVEN,
+                    state="normal", background="white",
+                    readonlybackground=GIVEN,
                     highlightbackground=GIVEN if given else "white",
                     foreground="#203247" if given else "#184e80",
                     takefocus=not given,
@@ -187,9 +190,10 @@ class SudokuApp:
             for row, line in enumerate(self.entries):
                 for column, entry in enumerate(line):
                     if not self.board.is_given(row, column):
-                        self.board.set_value(row, column, int(entry.get() or "0"))
+                        digit = int(entry.get() or "0")
+                        self.board.set_value(row, column, digit)
         except (ValueError, tk.TclError):
-            self.status.set("Не удалось прочитать поле. Проверьте введённые цифры.")
+            self.status.set("Не удалось прочитать поле. Проверьте ввод.")
             return
 
         conflicts = self.board.conflicts()
@@ -205,7 +209,7 @@ class SudokuApp:
                 )
 
         if conflicts:
-            self.status.set("Есть повторяющиеся цифры. Проверьте цветные клетки.")
+            self.status.set("Есть повторяющиеся цифры. Проверьте подсветку.")
         elif not self.board.is_full():
             self.status.set("Повторов нет. Остались пустые клетки.")
         else:
