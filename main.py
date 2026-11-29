@@ -78,14 +78,14 @@ class SudokuApp:
 
         root.title("Судоку")
         root.minsize(MIN_WIDTH, MIN_HEIGHT)
-        root.geometry("540x600")
+        root.geometry("540x650")
         root.configure(background=BACKGROUND)
         self.build_menu()
         self.build_window()
         self.show_board()
 
     def build_menu(self):
-        menu = tk.Menu(self.root)
+        menu = tk.Menu(self.root, tearoff=False)
         game = tk.Menu(menu, tearoff=False)
         game.add_command(label="Новая игра", command=self.new_game)
         game.add_command(label="Начать заново", command=self.reset_game)
